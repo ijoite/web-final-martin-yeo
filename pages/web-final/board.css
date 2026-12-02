@@ -1,0 +1,127 @@
+/* board.css : 보드(index.html) 전용 모양입니다. */
+
+/* 도구 막대: 360px에서도 가로 스크롤이 생기지 않도록 줄바꿈 허용 */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.toolbar input,
+.toolbar select,
+.toolbar button {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+
+.toolbar input {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.toolbar button {
+  cursor: pointer;
+}
+
+.toolbar p {
+  margin: 0;
+}
+
+/* 카드 격자: 칸 너비 150px 이상, 화면이 넓어지면 열 수가 늘어남(360px에서 가로 스크롤 없음) */
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+  gap: 16px;
+}
+
+/* 카드 한 장 */
+.card {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: inherit;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+/* 포스터 이미지 및 포스터 없을 때 대체 표지 */
+.poster {
+  width: 100%;
+  display: block;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.poster-fallback {
+  aspect-ratio: 2 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  font-weight: 700;
+  background: var(--line);
+}
+
+.card .info {
+  padding: 10px;
+}
+
+.card h2 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.card .year {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* 평점 배지(포스터 오른쪽 위) */
+.badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--badge);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* 평점 8점 이상 강조 배지 */
+.card.hot .badge {
+  background: crimson;
+  color: #ffffff;
+}
+
+/* 찜(♥) 버튼 */
+.like {
+  border: none;
+  background: none;
+  padding: 0;
+  font-size: 1.4rem;
+  color: #bbbbbb;
+  cursor: pointer;
+}
+
+.like.liked {
+  color: crimson;
+}
