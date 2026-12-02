@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>기획서 : 시네마 코스모스</title>
+  <style>
+    :root { --deep: #1f3a68; --line: #d4dbe6; --head: #e8eef7; --bg: #f4f6fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px 28px 40px; background: var(--bg); color: #222; font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif; font-size: 17px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+    header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; border-bottom: 3px solid var(--deep); padding-bottom: 8px; margin-bottom: 16px; }
+    header h1 { font-size: 28px; margin: 0; color: var(--deep); }
+    header p { margin: 0; color: #555; overflow-wrap: anywhere; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+    section { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px 14px; min-width: 0; }
+    section.wide { grid-column: 1 / -1; }
+    h2 { font-size: 20px; margin: 0 0 8px; color: var(--deep); }
+    ul { margin: 0; padding-left: 22px; }
+    p { margin: 4px 0; }
+    .tbl { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 16px; }
+    th, td { border: 1px solid #c9d2e0; padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: var(--head); white-space: nowrap; }
+    code { font-family: Consolas, "D2Coding", monospace; font-size: 15px; overflow-wrap: anywhere; }
+    figure { margin: 0; }
+    figure + figure { margin-top: 12px; }
+    figcaption { font-size: 15px; color: #555; margin-top: 4px; }
+    .shot { border: 1px solid #b8c2d2; border-radius: 6px; overflow: hidden; background: #fff; }
+    .shot .bar { background: #e9ecf1; padding: 4px 10px; font-family: Consolas, monospace; font-size: 14px; color: #333; overflow-wrap: anywhere; }
+    figure img { display: block; width: 100%; height: auto; min-height: 140px; max-height: 520px; object-fit: contain; background: repeating-linear-gradient(135deg, #fff 0 10px, #eef1f6 10px 20px); }
+    .sk { display: flex; gap: 12px; }
+    .sk figure { flex: 1; min-width: 0; margin-top: 0; }
+    .todo { background: #fff4cc; border: 1px dashed #b38f00; border-radius: 4px; padding: 0 6px; color: #5c4700; }
+    #todo-left { display: none; background: #fff4cc; border: 2px solid #b38f00; border-radius: 8px; padding: 6px 14px; margin-bottom: 14px; color: #5c4700; font-weight: 700; }
+    @media (max-width: 760px) {
+      body { padding: 14px 14px 30px; }
+      .grid { grid-template-columns: 1fr; }
+      .sk { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <p id="todo-left"></p>
+
+  <header>
+    <h1>기말 프로젝트 기획서</h1>
+    <p>시네마 코스모스 / https://ijoite.github.io/web-final/plan/</p>
+  </header>
+
+  <div class="grid">
+    <section id="s1">
+      <h2>1. 이름, GitHub 아이디, 사이트 이름</h2>
+      <ul>
+        <li>이름 : 박희성</li>
+        <li>GitHub 아이디 : ijoite</li>
+        <li>사이트 이름 : 시네마 코스모스</li>
+      </ul>
+    </section>
+
+    <section id="s2">
+      <h2>2. 누구를 위한 사이트와 영화 사이트 계획</h2>
+      <p><b>한 줄</b> : 최신 상영작과 박스오피스를 한눈에 보고 우주 사진까지 즐기는 영화 팬</p>
+      <ul>
+        <li>보드 : TMDB 실시간 상영 중·인기 영화 목록, 평점 배지, 제목 검색, 정렬, 찜 저장</li>
+        <li>박스오피스 : KOBIS 일별 박스오피스 TOP 10 순위, 누적 관객 수, TMDB 포스터 연동</li>
+        <li>상세 : 장르, 상영시간, 개봉일, 전체 줄거리, 평점 등 목록에 없던 상세 정보 표시</li>
+      </ul>
+    </section>
+
+    <section id="s3" class="wide">
+      <h2>3. 플러스원 페이지 : 오늘의 우주 사진관 (APOD)</h2>
+      <p>SF 영화를 본 뒤 실제 우주의 모습을 날짜별로 찾아보거나 랜덤으로 감상할 수 있는 우주 사진 갤러리</p>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr><th scope="col">API</th><th scope="col">제공기관</th><th scope="col">대표 요청 주소</th><th scope="col">키 이름</th><th scope="col">키 발급 상태</th></tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td>APOD (Astronomy Picture of the Day)</td>
+            <td>NASA</td>
+            <td><code>https://api.nasa.gov/planetary/apod?api_key=KEY&amp;count=5</code></td>
+            <td><code>NASA_KEY</code></td>
+            <td>받음</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s4">
+      <h2>4. 주소창 호출 결과</h2>
+      <figure>
+        <div class="shot">
+          <div class="bar">https://api.nasa.gov/planetary/apod?api_key=KEY&amp;count=5</div>
+          <img src="call.png" alt="주소창 호출 결과">
+        </div>
+        <figcaption>call.png : NASA APOD 응답 배열에 우주 사진 5건의 제목(title), 날짜(date), 설명(explanation), 이미지 주소(url)가 JSON으로 출력됨</figcaption>
+      </figure>
+    </section>
+
+    <section id="s5">
+      <h2>5. 화면 스케치</h2>
+      <div class="sk">
+        <figure>
+          <img src="sketch-board.png" alt="보드 화면 스케치">
+          <figcaption>보드 : 상단 검색·정렬 툴바와 하단 반응형 영화 포스터 카드 그리드</figcaption>
+        </figure>
+        <figure>
+          <img src="sketch-plusone.png" alt="플러스원 페이지 스케치">
+          <figcaption>플러스원 페이지 : 날짜 선택·랜덤 불러오기 버튼과 우주 사진 카드 및 설명 영역</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="s6">
+      <h2>6. 퍼뜨릴 계획과 받고 싶은 페이지</h2>
+      <ul>
+        <li>누구에게 : SF 영화나 감성적인 볼거리를 좋아하는 동료 학생들</li>
+        <li>왜 쓸모 : 영화 보드와 잘 어울리는 고화질 우주 사진을 날짜별·랜덤으로 가볍게 감상할 수 있음</li>
+        <li>받고 싶은 페이지 : 영화 볼 때 함께 즐기는 간식 레시피 찾기 또는 원작 도서 검색 페이지</li>
+      </ul>
+    </section>
+
+    <section id="s7">
+      <h2>7. 13~15주차 일정과 위험, 대안</h2>
+      <ul>
+        <li>일정 : 13주차 스타터 세팅·TMDB 실시간 보드·필수 기능 3개 이상 구현 / 14주차 플러스원 페이지 완성 및 PR 교환·코드 질문 / 15주차 발표글 작성 및 최종 발표</li>
+        <li>NASA APOD에서 간혹 이미지 대신 유튜브 영상(media_type: "video")이 반환될 수 있음 ⇒ media_type이 "image"인 항목만 걸러내거나 영상 링크 버튼으로 대체 표시</li>
+        <li>NASA API 일시적 호출 한도 초과 또는 응답 지연 발생 ⇒ 로딩·오류 상태 문구(setState)를 명확히 표시하고 다시 시도 버튼 제공</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    const left = document.querySelectorAll(".todo").length;
+    if (left > 0) {
+      const box = document.querySelector("#todo-left");
+      box.textContent = "남은 TODO " + left + "곳 : 노란 점선 상자를 내 내용으로 바꾸세요";
+      box.style.display = "block";
+    }
+  </script>
+</body>
+</html>
